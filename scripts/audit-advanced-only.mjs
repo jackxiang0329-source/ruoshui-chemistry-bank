@@ -221,7 +221,27 @@ for(const sub of ['inorganic','analytical','organic','physical']){
 }
 assert.equal(release.twelfth_series_work_in_progress_items,v12Ids.size);
 assert.equal(release.twelfth_series_pending_cross_series_novelty_review,v12Ids.size);
-assert.equal(release.advanced_editorial_items,406+v10IDs.size+v11Ids.size+v12Ids.size+(release.thirteenth_series_work_in_progress_items||0)+(release.fourteenth_series_work_in_progress_items||0)+(release.fifteenth_series_work_in_progress_items||0)+(release.sixteenth_series_work_in_progress_items||0));
+// Validate later volumes against their actual JSONL records, not manifest totals alone.
+const laterIds=new Set();
+for (const [volume,key] of [[13,'thirteenth'],[14,'fourteenth'],[15,'fifteenth'],[16,'sixteenth']]) {
+ const ids=new Set();
+ for (const subject of v10Subjects) {
+  const rows=readSeriesSubject(volume,subject);
+  assert.ok(rows.length>0&&rows.length<=25);
+  for(const q of rows) {
+   assert.equal(q.subject,subject);
+   assert.ok(!ids.has(q.id)&&!laterIds.has(q.id));
+   ids.add(q.id);laterIds.add(q.id);
+   assert.equal(q.publishable,false);
+   assert.equal(q.exclude_from_official_bank,true);
+   assert.equal(q.quality_status,'awaiting_expert_review');
+   assert.equal(q.novelty_review_status,'pending_cross_series_model_review');
+  }
+ }
+ assert.equal(release[key+'_series_work_in_progress_items'],ids.size);
+ assert.equal(release[key+'_series_pending_cross_series_novelty_review'],ids.size);
+}
+assert.equal(release.advanced_editorial_items,406+v10IDs.size+v11Ids.size+v12Ids.size+laterIds.size);
 assert.equal(release.eleventh_series_work_in_progress_items,v11Ids.size);
 assert.equal(release.tenth_series_work_in_progress_items,v10IDs.size);
 assert.equal(release.tenth_series_pending_cross_series_novelty_review,v10IDs.size);
@@ -231,4 +251,4 @@ assert.equal(release.seventh_series_pending_cross_series_novelty_review,60);
 assert.equal(release.sixth_series_pending_cross_series_novelty_review,50);
 assert.equal(release.approved_count,0);
 assert.deepEqual(release.items,[]);
-console.log('PASS: 406 historical + tenth + eleventh + twelfth-series provisional records; independent witnesses checked separately, 0 expert approvals');
+console.log('PASS: 406 historical + tenth through sixteenth-series provisional records; independent witnesses checked separately, 0 expert approvals');
