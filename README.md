@@ -38,7 +38,7 @@
 
 此前约 **97,628** 条主候选记录包含大量低难度参数变式、选择题、学习卡与未经逐题评定的外部题。主分支仅保留第一辑的12个高阶候选；原有200道机械方法组合训练题不再保留。研究问答/教材原题副本、旧批量采集与生成流程退出主分支，避免文件散乱和低难题自动回流。
 
-清理前完整快照保存在 [archive/pre-advanced-only-cleanup-2026-10-28](https://github.com/jackxiang0329-source/ruoshui-chemistry-bank/tree/archive/pre-advanced-only-cleanup-2026-10-28)。历史资料供必要时人工复查，不自动视为高难度合格题。
+清理前完整快照保存在 [清理前固定提交](https://github.com/jackxiang0329-source/ruoshui-chemistry-bank/tree/f797f3dfe4ffe4ada31e193459840f8b09512b88)。历史资料供必要时人工复查，不自动视为高难度合格题。
 
 ## 自动更新 PDF（机器编译的待审草稿）
 
