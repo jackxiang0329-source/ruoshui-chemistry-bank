@@ -11,3 +11,7 @@ node_modules/
 # Offline chemistry practice and private teacher answer keys
 .tmp/
 dist/
+
+# Retain historical chemistry preview exclusions
+*.out
+*.pdf
