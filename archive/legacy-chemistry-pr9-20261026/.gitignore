@@ -1,0 +1,17 @@
+.third_party_checkouts/
+node_modules/
+*.aux
+*.log
+*.xdv
+*.fdb_latexmk
+*.fls
+*.synctex.gz
+.DS_Store
+
+# Offline chemistry practice and private teacher answer keys
+.tmp/
+dist/
+
+# Retain historical chemistry preview exclusions
+*.out
+*.pdf
