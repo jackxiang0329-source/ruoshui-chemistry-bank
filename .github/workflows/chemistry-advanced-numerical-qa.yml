@@ -1,20 +1,26 @@
-name: Chemistry fifteenth-series numerical QA
+name: Chemistry advanced numerical QA
 on:
   push:
     branches: [main]
     paths:
       - 'editorial/advanced_integrated_v15/**'
+      - 'editorial/advanced_integrated_v16/**'
       - 'scripts/check-advanced-authored-v15.mjs'
-      - '.github/workflows/chemistry-advanced-v15.yml'
+      - 'scripts/check-advanced-authored-v16.mjs'
+      - '.github/workflows/chemistry-advanced-numerical-qa.yml'
   workflow_dispatch:
 permissions:
   contents: read
 jobs:
   verify:
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        series: [15, 16]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node scripts/check-advanced-authored-v15.mjs
+      - run: node scripts/check-advanced-authored-v${{ matrix.series }}.mjs
