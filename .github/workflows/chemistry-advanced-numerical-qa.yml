@@ -3,9 +3,44 @@ on:
   push:
     branches: [main]
     paths:
+      - 'editorial/advanced_integrated_v6/**'
+      - 'scripts/check-advanced-authored-v6.mjs'
+      - 'editorial/advanced_integrated_v7/**'
+      - 'scripts/check-advanced-authored-v7.mjs'
+      - 'editorial/advanced_integrated_v8/**'
+      - 'scripts/check-advanced-authored-v8.mjs'
+      - 'editorial/advanced_integrated_v9/**'
+      - 'scripts/check-advanced-authored-v9.mjs'
+      - 'editorial/advanced_integrated_v10/**'
+      - 'scripts/check-advanced-authored-v10.mjs'
+      - 'editorial/advanced_integrated_v13/**'
+      - 'scripts/check-advanced-authored-v13.mjs'
+      - 'editorial/advanced_integrated_v14/**'
+      - 'scripts/check-advanced-authored-v14.mjs'
       - 'editorial/advanced_integrated_v15/**'
-      - 'editorial/advanced_integrated_v16/**'
       - 'scripts/check-advanced-authored-v15.mjs'
+      - 'editorial/advanced_integrated_v16/**'
+      - 'scripts/check-advanced-authored-v16.mjs'
+      - '.github/workflows/chemistry-advanced-numerical-qa.yml'
+  pull_request:
+    paths:
+      - 'editorial/advanced_integrated_v6/**'
+      - 'scripts/check-advanced-authored-v6.mjs'
+      - 'editorial/advanced_integrated_v7/**'
+      - 'scripts/check-advanced-authored-v7.mjs'
+      - 'editorial/advanced_integrated_v8/**'
+      - 'scripts/check-advanced-authored-v8.mjs'
+      - 'editorial/advanced_integrated_v9/**'
+      - 'scripts/check-advanced-authored-v9.mjs'
+      - 'editorial/advanced_integrated_v10/**'
+      - 'scripts/check-advanced-authored-v10.mjs'
+      - 'editorial/advanced_integrated_v13/**'
+      - 'scripts/check-advanced-authored-v13.mjs'
+      - 'editorial/advanced_integrated_v14/**'
+      - 'scripts/check-advanced-authored-v14.mjs'
+      - 'editorial/advanced_integrated_v15/**'
+      - 'scripts/check-advanced-authored-v15.mjs'
+      - 'editorial/advanced_integrated_v16/**'
       - 'scripts/check-advanced-authored-v16.mjs'
       - '.github/workflows/chemistry-advanced-numerical-qa.yml'
   workflow_dispatch:
@@ -17,7 +52,26 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        series: [15, 16]
+        include:
+          - series: 6
+            timeout: 6
+          - series: 7
+            timeout: 6
+          - series: 8
+            timeout: 6
+          - series: 9
+            timeout: 8
+          - series: 10
+            timeout: 6
+          - series: 13
+            timeout: 6
+          - series: 14
+            timeout: 360
+          - series: 15
+            timeout: 360
+          - series: 16
+            timeout: 360
+    timeout-minutes: ${{ matrix.timeout }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
